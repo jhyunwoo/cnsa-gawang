@@ -5,10 +5,10 @@ import { loadingState } from "@/lib/recoil";
 import useContests from "@/lib/use-contests";
 import Link from "next/link";
 import { useEffect } from "react";
-import { useSetRecoilState } from "recoil";
+import { useSetAtom } from "jotai";
 
 export default function AdminVote() {
-  const setLoading = useSetRecoilState(loadingState);
+  const setLoading = useSetAtom(loadingState);
   const { contests, contestsLoading } = useContests();
 
   useEffect(() => {

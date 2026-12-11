@@ -5,20 +5,21 @@ import { loadingState } from "@/lib/recoil";
 import useParticipant from "@/lib/use-participant";
 import { redirect } from "next/navigation";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, use } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
-import { useSetRecoilState } from "recoil";
+import { useSetAtom } from "jotai";
 
 interface Inputs {
   name: string;
   description: string;
 }
 
-export default function EditParticipant({
-  params,
-}: {
-  params: { participantId: string };
-}) {
+export default function EditParticipant(
+  props: {
+    params: Promise<{ participantId: string }>;
+  }
+) {
+  const params = use(props.params);
   const {
     register,
     handleSubmit,
@@ -29,7 +30,7 @@ export default function EditParticipant({
   const { participant, participantLoading } = useParticipant(
     params.participantId
   );
-  const setLoading = useSetRecoilState(loadingState);
+  const setLoading = useSetAtom(loadingState);
   const router = useRouter();
 
   const onSubmit: SubmitHandler<Inputs> = async (data) => {

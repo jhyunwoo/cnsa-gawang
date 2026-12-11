@@ -2,10 +2,10 @@
 
 import { loadingState } from "@/lib/recoil";
 import { Cog6ToothIcon } from "@heroicons/react/24/outline";
-import { useRecoilValue } from "recoil";
+import { useAtomValue } from "jotai";
 
 export default function Loading() {
-  const isLoading = useRecoilValue(loadingState);
+  const isLoading = useAtomValue(loadingState);
   return (
     <div
       className={`w-full h-screen fixed top-0 flex items-center justify-center bg-slate-100/50 ${

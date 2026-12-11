@@ -5,14 +5,14 @@ import { loadingState } from "@/lib/recoil";
 import useParticipants from "@/lib/use-participants";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useSetRecoilState } from "recoil";
+import { useSetAtom } from "jotai";
 
 export default function CreateVote() {
   const [selected, setSelected] = useState<string[]>([]);
 
   const { participants, participantsLoading } = useParticipants();
 
-  const setLoading = useSetRecoilState(loadingState);
+  const setLoading = useSetAtom(loadingState);
   const router = useRouter();
 
   function handleSelect(id: string) {

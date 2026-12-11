@@ -4,11 +4,11 @@ import { loadingState } from "@/lib/recoil";
 import useParticipants from "@/lib/use-participants";
 import Link from "next/link";
 import { useEffect } from "react";
-import { useSetRecoilState } from "recoil";
+import { useSetAtom } from "jotai";
 
 export default function Participants() {
   const { participants, participantsLoading } = useParticipants();
-  const setLoading = useSetRecoilState(loadingState);
+  const setLoading = useSetAtom(loadingState);
 
   useEffect(() => {
     if (participantsLoading) setLoading(true);

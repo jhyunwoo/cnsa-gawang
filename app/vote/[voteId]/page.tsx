@@ -1,15 +1,17 @@
 "use client";
 
+import { use } from "react";
 import { loadingState } from "@/lib/recoil";
 import useVoteParticipants from "@/lib/use-vote-participants";
 import { useRouter } from "next/navigation";
-import { useSetRecoilState } from "recoil";
+import { useSetAtom } from "jotai";
 
 const colors = ["bg-red-500", "bg-blue-500", "bg-green-500", "bg-pruple-500"];
 
-export default function Vote({ params }: { params: { voteId: string } }) {
+export default function Vote(props: { params: Promise<{ voteId: string }> }) {
+  const params = use(props.params);
   const { participants } = useVoteParticipants(params.voteId);
-  const setLoading = useSetRecoilState(loadingState);
+  const setLoading = useSetAtom(loadingState);
   const router = useRouter();
 
   async function vote(id: string) {
