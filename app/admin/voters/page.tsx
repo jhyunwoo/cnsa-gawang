@@ -5,11 +5,11 @@ import { loadingState } from "@/lib/recoil";
 import useVoters from "@/lib/use-voters";
 import Image from "next/image";
 import { useEffect } from "react";
-import { useSetRecoilState } from "recoil";
+import { useSetAtom } from "jotai";
 
 export default function Voters() {
   const { voters, votersLoading } = useVoters();
-  const setLoading = useSetRecoilState(loadingState);
+  const setLoading = useSetAtom(loadingState);
 
   useEffect(() => {
     if (votersLoading) setLoading(true);

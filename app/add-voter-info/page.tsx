@@ -3,7 +3,7 @@
 import { loadingState } from "@/lib/recoil";
 import { useRouter } from "next/navigation";
 import { SubmitHandler, useForm } from "react-hook-form";
-import { useSetRecoilState } from "recoil";
+import { useSetAtom } from "jotai";
 
 interface Inputs {
   name: string;
@@ -16,7 +16,7 @@ export default function AddVoterInfo() {
     handleSubmit,
     formState: { errors },
   } = useForm<Inputs>();
-  const setLoading = useSetRecoilState(loadingState);
+  const setLoading = useSetAtom(loadingState);
   const router = useRouter();
   const onSubmit: SubmitHandler<Inputs> = async (data) => {
     setLoading(true);

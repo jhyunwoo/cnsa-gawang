@@ -5,15 +5,16 @@ import { prisma } from "@/lib/prisma";
 import { loadingState } from "@/lib/recoil";
 import useParticipant from "@/lib/use-participant";
 import Link from "next/link";
-import { useEffect } from "react";
-import { useSetRecoilState } from "recoil";
+import { useEffect, use } from "react";
+import { useSetAtom } from "jotai";
 
-export default function Participant({
-  params,
-}: {
-  params: { participantId: string };
-}) {
-  const setLoading = useSetRecoilState(loadingState);
+export default function Participant(
+  props: {
+    params: Promise<{ participantId: string }>;
+  }
+) {
+  const params = use(props.params);
+  const setLoading = useSetAtom(loadingState);
   const { participant, participantLoading } = useParticipant(
     params.participantId
   );

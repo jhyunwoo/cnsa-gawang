@@ -6,14 +6,15 @@ import useContest from "@/lib/use-contest";
 import { TrashIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { useSetRecoilState } from "recoil";
+import { useEffect, use } from "react";
+import { useSetAtom } from "jotai";
 
-export default function Contest({ params }: { params: { contestId: string } }) {
+export default function Contest(props: { params: Promise<{ contestId: string }> }) {
+  const params = use(props.params);
   const { contest, contestMutate, contestLoading } = useContest(
     params?.contestId
   );
-  const setLoading = useSetRecoilState(loadingState);
+  const setLoading = useSetAtom(loadingState);
   const router = useRouter();
 
   function countVote(
